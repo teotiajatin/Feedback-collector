@@ -1,0 +1,117 @@
+{
+  "project_name": "Feedback Collector",
+  "tech_stack": {
+    "backend": {
+      "framework": "Node.js + Express.js",
+      "runtime": "Node.js",
+      "language": "JavaScript",
+      "middleware": [
+        "body-parser"
+      ],
+      "storage": "JSON file (feedbacks.json)"
+    },
+    "frontend": {
+      "languages": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "api_client": "Fetch API",
+      "no_frameworks": true
+    }
+  },
+  "features": [
+    {
+      "name": "Submit Feedback",
+      "description": "Users can submit feedback with name, email, and message",
+      "endpoint": "POST /submit",
+      "validation": [
+        "Required fields",
+        "Email format validation",
+        "Empty field checks"
+      ]
+    },
+    {
+      "name": "Get All Feedbacks",
+      "description": "Retrieve all stored feedback entries",
+      "endpoint": "GET /feedbacks",
+      "returns": "Array of feedback objects with id, name, email, message, timestamp"
+    },
+    {
+      "name": "Feedback Display",
+      "description": "Frontend displays all submitted feedbacks in a list",
+      "type": "frontend_feature"
+    }
+  ],
+  "api_endpoints": [
+    {
+      "method": "POST",
+      "path": "/submit",
+      "description": "Submit new feedback",
+      "request_body": {
+        "name": "string (required)",
+        "email": "string (required, must contain @)",
+        "message": "string (required)"
+      },
+      "success_response": {
+        "status": 200,
+        "body": {
+          "status": "success",
+          "message": "Feedback submitted successfully!",
+          "data": {
+            "id": "number",
+            "name": "string",
+            "email": "string",
+            "message": "string",
+            "timestamp": "ISO string"
+          }
+        }
+      },
+      "error_responses": [
+        {
+          "status": 400,
+          "message": "All fields (name, email, message) are required!"
+        },
+        {
+          "status": 400,
+          "message": "Fields cannot be empty!"
+        },
+        {
+          "status": 400,
+          "message": "Invalid email format!"
+        },
+        {
+          "status": 500,
+          "message": "Internal server error. Please try again later."
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/feedbacks",
+      "description": "Get all stored feedbacks",
+      "success_response": {
+        "status": 200,
+        "body": "Array of feedback objects"
+      },
+      "error_responses": [
+        {
+          "status": 500,
+          "message": "Internal server error. Please try again later."
+        }
+      ]
+    }
+  ],
+  "server_config": {
+    "port": 3000,
+    "host": "localhost",
+    "base_url": "http://localhost:3000"
+  },
+  "storage": {
+    "type": "file-based",
+    "location": "backend/data/feedbacks.json",
+    "format": "JSON array"
+  }
+}
+
+

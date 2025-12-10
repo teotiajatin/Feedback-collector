@@ -1,0 +1,51 @@
+{
+  "project_name": "Feedback Collector",
+  "description": "A simple full-stack web application that allows users to submit feedback or bug reports for their projects",
+  "features": [
+    {
+      "id": "feature-1",
+      "name": "Submit Feedback",
+      "description": "Users can submit feedback with name, email, and message. All fields are required. Email must contain @ symbol. Feedback is stored in JSON file.",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/submit",
+          "description": "Submit new feedback"
+        }
+      ]
+    },
+    {
+      "id": "feature-2",
+      "name": "View All Feedbacks",
+      "description": "Users can retrieve all stored feedbacks. Returns array of feedback objects with id, name, email, message, and timestamp.",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/feedbacks",
+          "description": "Get all feedbacks"
+        }
+      ]
+    },
+    {
+      "id": "feature-3",
+      "name": "Frontend Display",
+      "description": "Form to submit feedback and display all submitted feedbacks with success/error messages.",
+      "type": "frontend"
+    }
+  ],
+  "tech_stack": {
+    "backend": [
+      "Node.js",
+      "Express.js"
+    ],
+    "frontend": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "storage": "JSON file"
+  },
+  "base_url": "http://localhost:3000"
+}
+
+

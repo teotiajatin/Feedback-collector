@@ -1,0 +1,16 @@
+{
+  "status": "commited",
+  "type": "backend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "executionArgs": {
+    "projectName": "HELLO_WORLD_MCP",
+    "projectPath": "C:\\Users\\jatin\\Documents\\HELLO_WORLD_MCP",
+    "testIds": [],
+    "additionalInstruction": "Test the Feedback Collector API endpoints: POST /submit (with valid data, invalid data, missing fields) and GET /feedbacks. Verify responses, status codes, and data structure.",
+    "envs": {
+      "API_KEY": "sk-user-goFFoaDwXjvoZMGm4PSbVpydqMgSBdf4fWbyuLevAmy5Ok2SkxZSUmKnDKSQotPCPGtI5p3FCB1eyS47RZqGq_0oYcBhec388K6q_EOV4XTLnm1cQp4KdqTSV-AMOfcUI7U"
+    }
+  },
+  "proxy": "http://97c4d176-e06b-404d-ab4c-15a9833aee0c:DcLwgSm7WYvRuCDfSRs09QKEnWSNBvfQ@tun.testsprite.com:8080"
+}
