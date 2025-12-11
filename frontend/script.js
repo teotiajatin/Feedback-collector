@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await response.json();
 
       if (response.ok && data.status === 'success') {
-        showMessage(data.message || 'Feedback submitted successfully!', 'success');
+        showMessage(data.message || 'Feedback  succeed!', 'success');
         clearForm();
         // Reload feedbacks to show the new one
         loadFeedbacks();
